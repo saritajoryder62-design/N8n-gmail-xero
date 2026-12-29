@@ -30,8 +30,7 @@ n8nmcp/
 ├── Xero-Auto-Invoice-Platform-Build-Plan.pdf  # phased plan to scale this into a multi-user product
 ├── workflows/
 │   └── xero-flow.json                         # portable snapshot of the n8n workflow (credentials stripped)
-├── .mcp.json / mcp.json                        # local-only MCP server config (gitignored, see below)
-└── .claude/                                    # local Claude Code settings (gitignored)
+└── .mcp.json / mcp.json                        # local-only MCP server config (gitignored, see below)
 ```
 
 ## Workflow snapshots
@@ -42,7 +41,7 @@ For always-in-sync version control of the live workflow, n8n has a built-in **So
 
 ## Local setup
 
-This project connects to n8n via the [n8n-mcp](https://www.npmjs.com/package/n8n-mcp) MCP server, configured through `.mcp.json` (used by Claude Code / MCP-compatible tools). That file contains a live n8n API key, so it is **gitignored** and never committed. To work on this project locally, create your own `.mcp.json` in the project root:
+This project connects to n8n via the [n8n-mcp](https://www.npmjs.com/package/n8n-mcp) MCP server, configured through `.mcp.json`. That file contains a live n8n API key, so it is **gitignored** and never committed. To work on this project locally, create your own `.mcp.json` in the project root:
 
 ```json
 {
@@ -76,4 +75,4 @@ See the build plan PDF for full detail. Short version:
 
 ## Security note
 
-This repo's root is the owner's Desktop folder rather than a dedicated project folder — only files under `n8nmcp/` are intentionally tracked. Never commit `.mcp.json`, `mcp.json`, `.env`, or anything containing API keys/OAuth secrets; they're covered by `.gitignore`.
+Never commit `.mcp.json`, `mcp.json`, `.env`, or anything containing API keys/OAuth secrets; they're covered by `.gitignore`.
